@@ -8,12 +8,14 @@
 <meta name="waitlist-endpoint" content="https://462cb32c.sibforms.com/serve/MUIFABpVIEd5M8-7kehewrjkSBJA-DNb1m-udf0uoqJMeyztaE3luo3xifACLI99jEzWOMLaqObPbALiU7jbMAZzHW0t-AvZdWyTG_9i5bRDD6l_aTMvHSzgFAcGXHqH2LrOf3Thh0yaAUDK1v1LSiHhMRiF82zS6KbLgWq_NXwZaRjUtAbPBG-hXLaox85jpQKzEjUB00Vl7rsLIA==">
 <meta property="og:title" content="Armadietto · le medicine non finiscono più all'improvviso">
 <meta property="og:description" content="Inquadri la scatola e dici come la prendi: sai il giorno in cui finisce e ti avvisa prima. Lista d'attesa della beta per iPhone.">
-<meta property="og:image" content="icon-512.png?v=2">
+<meta property="og:image" content="https://armadietto.app/icon-512.png?v=4">
+<meta property="og:url" content="https://armadietto.app/">
+<meta property="og:type" content="website">
 <meta property="og:locale" content="it_IT">
 <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="icon-180.png?v=2">
-<link rel="apple-touch-icon" href="icon-180.png?v=2">
+<link rel="icon" href="icon-180.png?v=4">
+<link rel="apple-touch-icon" href="icon-180.png?v=4">
 <style>
 :root {
   --bg: #FFFFFF;
@@ -32,10 +34,11 @@
   --seg-off: #DCDCE1;
   --placeholder: #B4B4B9;
   --tertiary: #C4C4C9;
-  --action: #CF4232;
-  --action-solid: #D9622B;
+  --action: #0066D6;
+  --action-solid: #007AFF;
   --on-action: #FFFFFF;
-  --action-fill: #FDF2EF;
+  --action-fill: #E1EEFF;
+  --row-mark: #EDF4FF;
   --gray-fill: rgba(118, 118, 128, .12);
   --ok: #248A3D;
   --ok-soft: rgba(52, 199, 89, .14);
@@ -46,12 +49,9 @@
   --violet: #AF52DE;
   --warn: #AD5700;
   --stop: #D70015;
-  --brand-a: #FF5E87;
-  --brand-b: #F08A3C;
+  --title-a: #0A84FF;
+  --title-b: #0058C4;
   --frame: #111114;
-  --p0: #1A5FC4; --p0-fill: #DCE9FB;
-  --p1: #0F6E6E; --p1-fill: #D6F0EE;
-  --p2: #7B5136; --p2-fill: #F1E4D9;
   --shadow: 0 1px 2px rgba(17, 17, 20, .06), 0 14px 34px -14px rgba(17, 17, 20, .22);
   --soft-shadow: 0 2px 10px rgba(17, 17, 20, .08);
   --f: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", Helvetica, Arial, sans-serif;
@@ -61,12 +61,9 @@
   :root:not([data-theme="light"]) {
     --bg: #000000; --sheet: #1C1C1E; --card: #1C1C1E; --screen: #000000; --grouped: #000000; --group: #1C1C1E; --group-in: #2C2C2E; --boxcard: #1C1C1E;
     --ink: #FFFFFF; --muted: #98989D; --hairline: #38383A; --chip-border: #38383A; --chip-gray: #2C2C2E; --seg-off: #3A3A3C; --placeholder: #5A5A5F; --tertiary: #48484A;
-    --action: #FE8670; --action-solid: #D9622B; --action-fill: rgba(254, 134, 112, .16); --gray-fill: rgba(118, 118, 128, .24);
+    --action: #4DA3FF; --action-solid: #0A84FF; --action-fill: #0B2A4A; --row-mark: #0A2038; --gray-fill: rgba(118, 118, 128, .24);
     --ok: #30D158; --ok-soft: rgba(48, 209, 88, .2); --ok-green: #30D158; --ok-fill: rgba(48, 209, 88, .18); --ok-text: #30D158; --face-green: #30D158; --violet: #BF5AF2;
-    --warn: #FF9F0A; --stop: #FF453A; --brand-a: #FF7A9A; --brand-b: #FFB15C; --frame: #2C2C2E;
-    --p0: #0A84FF; --p0-fill: rgba(10, 132, 255, .24);
-    --p1: #64D2FF; --p1-fill: rgba(100, 210, 255, .24);
-    --p2: #AC8E68; --p2-fill: rgba(172, 142, 104, .24);
+    --warn: #FF9F0A; --stop: #FF453A; --title-a: #64D2FF; --title-b: #0A84FF; --frame: #2C2C2E;
     --shadow: 0 1px 2px rgba(0, 0, 0, .5), 0 14px 34px -14px rgba(0, 0, 0, .7);
     --soft-shadow: 0 2px 10px rgba(0, 0, 0, .5);
     color-scheme: dark;
@@ -75,12 +72,9 @@
 :root[data-theme="dark"] {
   --bg: #000000; --sheet: #1C1C1E; --card: #1C1C1E; --screen: #000000; --grouped: #000000; --group: #1C1C1E; --group-in: #2C2C2E; --boxcard: #1C1C1E;
   --ink: #FFFFFF; --muted: #98989D; --hairline: #38383A; --chip-border: #38383A; --chip-gray: #2C2C2E; --seg-off: #3A3A3C; --placeholder: #5A5A5F; --tertiary: #48484A;
-  --action: #FE8670; --action-solid: #D9622B; --action-fill: rgba(254, 134, 112, .16); --gray-fill: rgba(118, 118, 128, .24);
+  --action: #4DA3FF; --action-solid: #0A84FF; --action-fill: #0B2A4A; --row-mark: #0A2038; --gray-fill: rgba(118, 118, 128, .24);
   --ok: #30D158; --ok-soft: rgba(48, 209, 88, .2); --ok-green: #30D158; --ok-fill: rgba(48, 209, 88, .18); --ok-text: #30D158; --face-green: #30D158; --violet: #BF5AF2;
-  --warn: #FF9F0A; --stop: #FF453A; --brand-a: #FF7A9A; --brand-b: #FFB15C; --frame: #2C2C2E;
-  --p0: #0A84FF; --p0-fill: rgba(10, 132, 255, .24);
-  --p1: #64D2FF; --p1-fill: rgba(100, 210, 255, .24);
-  --p2: #AC8E68; --p2-fill: rgba(172, 142, 104, .24);
+  --warn: #FF9F0A; --stop: #FF453A; --title-a: #64D2FF; --title-b: #0A84FF; --frame: #2C2C2E;
   --shadow: 0 1px 2px rgba(0, 0, 0, .5), 0 14px 34px -14px rgba(0, 0, 0, .7);
   --soft-shadow: 0 2px 10px rgba(0, 0, 0, .5);
   color-scheme: dark;
@@ -114,7 +108,7 @@ p { margin: 0; }
 .hero { padding-block: 32px 40px; }
 .hero-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 48px; align-items: center; }
 .hero-copy { display: grid; gap: 22px; min-width: 0; }
-.hero h1 em { font-style: normal; background: linear-gradient(100deg, var(--brand-a), var(--brand-b)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero h1 em { font-style: normal; background: linear-gradient(100deg, var(--title-a), var(--title-b)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .pill { justify-self: start; display: inline-flex; align-items: center; gap: 10px; margin: 0 0 6px; font-size: .9375rem; line-height: 1.3; color: var(--muted); }
 .pill b { color: var(--action); font-weight: 600; }
 .pill .sep { display: inline-block; width: 1px; height: .9em; margin: 0 8px; vertical-align: -1px; background: var(--chip-border); }
@@ -155,11 +149,17 @@ p { margin: 0; }
 .fab .g { display: block; font-size: calc(17px * var(--u)); font-weight: 500; color: var(--ok-text); }
 .fab small { display: block; font-size: calc(13px * var(--u)); color: var(--muted); }
 .pbtn { height: calc(52px * var(--u)); border-radius: 999px; background: var(--action-solid); color: #FFF; font-weight: 600; font-size: calc(17px * var(--u)); display: grid; place-items: center; }
-.later { height: calc(40px * var(--u)); display: grid; place-items: center; color: var(--action); font-weight: 600; font-size: calc(15px * var(--u)); }
+.pbtn.tint { background: var(--action-fill); color: var(--action); }
+.ubar { margin-top: calc(6px * var(--u)); padding: calc(12px * var(--u)) 0 calc(10px * var(--u)); display: grid; justify-items: center; gap: calc(8px * var(--u)); }
+.ubar .pbtn { width: 100%; box-shadow: var(--soft-shadow); }
+.ubar .why { display: flex; justify-content: center; max-width: 100%; padding: calc(7px * var(--u)) calc(14px * var(--u)); border-radius: calc(18px * var(--u)); border: 1px solid var(--hairline); background: var(--card); box-shadow: var(--soft-shadow); font-size: calc(13px * var(--u)); color: var(--ink); text-align: center; }
+.ubar .why b { color: var(--action); font-weight: 600; }
 
-.lrow { position: relative; display: grid; grid-template-columns: calc(22px * var(--u)) minmax(0, 1fr); column-gap: calc(10px * var(--u)); padding: calc(11px * var(--u)) 0; line-height: 1.3; }
-.lrow + .lrow::before { content: ""; position: absolute; top: 0; left: calc(32px * var(--u)); right: 0; border-top: 1px solid var(--hairline); }
-.lrow .ri { width: calc(22px * var(--u)); height: calc(22px * var(--u)); margin-top: calc(1px * var(--u)); background: var(--muted); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.2 13.3 10.3 7.2a3.5 3.5 0 0 1 5 5l-6.1 6.1a3.5 3.5 0 0 1-5-5Z'/%3E%3Cpath d='m7.2 10.3 5 5'/%3E%3Ccircle cx='17.8' cy='17.8' r='3'/%3E%3Cpath d='m15.7 19.9 4.2-4.2'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.2 13.3 10.3 7.2a3.5 3.5 0 0 1 5 5l-6.1 6.1a3.5 3.5 0 0 1-5-5Z'/%3E%3Cpath d='m7.2 10.3 5 5'/%3E%3Ccircle cx='17.8' cy='17.8' r='3'/%3E%3Cpath d='m15.7 19.9 4.2-4.2'/%3E%3C/svg%3E") center / contain no-repeat; }
+.lrow { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); padding: calc(11px * var(--u)) 0; line-height: 1.3; }
+.lrow + .lrow::before { content: ""; position: absolute; top: 0; left: 0; right: 0; border-top: 1px solid var(--hairline); }
+.lrow.hot { z-index: 0; }
+.lrow.hot::after { content: ""; position: absolute; z-index: -1; inset: 0 calc(-8px * var(--u)); border-radius: calc(14px * var(--u)); background: var(--row-mark); }
+.lrow.hot + .lrow::before { display: none; }
 .lrow .rb { display: grid; gap: calc(3px * var(--u)); min-width: 0; }
 .lrow .rh { display: flex; justify-content: space-between; align-items: baseline; gap: calc(8px * var(--u)); }
 .lrow .t { font-size: calc(17px * var(--u)); }
@@ -172,22 +172,12 @@ p { margin: 0; }
 .lrow .come { display: flex; align-items: center; gap: calc(6px * var(--u)); font-size: calc(15px * var(--u)); color: var(--muted); white-space: nowrap; }
 .lrow .come .sp { width: calc(8px * var(--u)); }
 .lrow .come svg { width: calc(12px * var(--u)); height: calc(12px * var(--u)); stroke-width: 1.4; }
-.lrow .btns { margin-top: calc(6px * var(--u)); display: flex; flex-wrap: wrap; gap: calc(8px * var(--u)); align-items: center; }
-.lrow .step { font-size: calc(15px * var(--u)); color: var(--muted); }
-.cb { height: calc(36px * var(--u)); padding: 0 calc(10px * var(--u)); border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; gap: calc(6px * var(--u)); font-size: calc(15px * var(--u)); white-space: nowrap; }
-.cb.fill { background: var(--action-solid); color: #FFF; font-weight: 600; min-width: calc(156px * var(--u)); }
-.cb.gray { background: var(--gray-fill); color: var(--ink); font-weight: 500; }
-.cb svg { width: calc(15px * var(--u)); height: calc(15px * var(--u)); stroke-width: 1.8; }
-.av { width: calc(18px * var(--u)); height: calc(18px * var(--u)); border-radius: 50%; display: inline-grid; place-items: center; font-style: normal; font-size: calc(10.4px * var(--u)); font-weight: 600; flex: none; }
-.av.p0 { background: var(--p0-fill); color: var(--p0); }
-.av.p1 { background: var(--p1-fill); color: var(--p1); }
-.av.p2 { background: var(--p2-fill); color: var(--p2); }
 .bp { display: flex; justify-content: flex-end; font-size: calc(15px * var(--u)); color: var(--muted); padding-top: calc(6px * var(--u)); }
 
 .hero-visual { display: grid; justify-items: center; min-width: 0; }
 .phone { width: min(100%, 310px); border-radius: 48px; padding: 10px; background: var(--frame); box-shadow: var(--shadow); }
 .screen { position: relative; height: 630px; border-radius: 38px; overflow: hidden; }
-.hlock { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; padding: 64px 10px 0; color: #FFF; background: linear-gradient(165deg, #FF6488 0%, #E0704A 55%, #5A2A3A 100%); }
+.hlock { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; padding: 64px 10px 0; color: #FFF; background: linear-gradient(165deg, #1A7FF0 0%, #0A56C2 55%, #0A1E46 100%); }
 .hlock .ora { display: grid; justify-items: center; }
 .hlock .day { font-size: 14px; font-weight: 600; opacity: .92; }
 .hlock .clock { font-size: 66px; font-weight: 700; letter-spacing: -.03em; line-height: 1; margin: 2px 0 30px; opacity: .95; font-variant-numeric: tabular-nums; }
@@ -223,7 +213,7 @@ section { padding-block: 72px; }
 .cam .pack b { font-size: 18px; letter-spacing: -.01em; }
 .cam .pack span { font-size: 12px; color: #6E6E73; }
 .cam .pack i { position: absolute; left: 15px; bottom: 9px; font-style: normal; font-size: 10px; color: #FFF; font-weight: 600; letter-spacing: .04em; }
-.cam .scanline { position: absolute; left: 44px; right: 44px; top: 50%; height: 2px; background: linear-gradient(90deg, transparent, #FE8670 18%, #FE8670 82%, transparent); box-shadow: 0 0 12px 2px rgba(254,134,112,.35); opacity: .85; }
+.cam .scanline { position: absolute; left: 44px; right: 44px; top: 50%; height: 2px; background: linear-gradient(90deg, transparent, #4DA3FF 18%, #4DA3FF 82%, transparent); box-shadow: 0 0 12px 2px rgba(77,163,255,.35); opacity: .85; }
 .cam .face { position: absolute; inset: 0; padding: 20px 20px 18px; display: flex; flex-direction: column; color: var(--ink); background: var(--group); visibility: hidden; }
 .cam .chk { width: 32px; height: 32px; stroke: var(--face-green); stroke-width: 1.6; }
 .cam .face h5 { margin-top: 14px; font-size: 26px; font-weight: 700; letter-spacing: -.02em; line-height: 1.15; }
@@ -254,7 +244,7 @@ section { padding-block: 72px; }
   100% { transform: translate(-50%, -50%) rotate(-5deg); }
 }
 @keyframes cam-frame { 0% { inset: 18px 12px; } 50% { inset: 40px 30px; } 85%, 100% { inset: 80px 34px; } }
-@keyframes cam-lock { 0% { border-color: rgba(235,235,240,.9); border-width: 2px; } 60% { border-color: #FE8670; border-width: 4px; } 100% { border-color: #FE8670; border-width: 3px; } }
+@keyframes cam-lock { 0% { border-color: rgba(235,235,240,.9); border-width: 2px; } 60% { border-color: #4DA3FF; border-width: 4px; } 100% { border-color: #4DA3FF; border-width: 3px; } }
 @keyframes cam-hint { 0% { opacity: 0; } 15%, 75% { opacity: 1; } 100% { opacity: 0; } }
 @keyframes cam-sweep { 0% { top: 88px; opacity: 0; } 12% { opacity: 1; } 50% { top: calc(100% - 90px); } 88% { opacity: 1; } 100% { top: 88px; opacity: 0; } }
 @keyframes scan-fade { from { opacity: 0; } }
@@ -297,7 +287,7 @@ section { padding-block: 72px; }
 .posr { display: flex; justify-content: space-between; gap: 10px; padding: calc(11px * var(--u)) calc(14px * var(--u)); margin-bottom: calc(6px * var(--u)); border-radius: calc(12px * var(--u)); background: var(--grouped); font-size: calc(15px * var(--u)); }
 .posr span:last-child { color: var(--muted); text-align: right; }
 
-.lock { border-radius: 26px; padding: 22px 10px 14px; color: #FFF; background: linear-gradient(165deg, #FF6488 0%, #E0704A 55%, #5A2A3A 100%); display: grid; justify-items: center; box-shadow: var(--shadow); }
+.lock { border-radius: 26px; padding: 22px 10px 14px; color: #FFF; background: linear-gradient(165deg, #1A7FF0 0%, #0A56C2 55%, #0A1E46 100%); display: grid; justify-items: center; box-shadow: var(--shadow); }
 .lock .day { font-size: 14px; font-weight: 600; opacity: .92; }
 .lock .clock { font-size: 64px; font-weight: 700; letter-spacing: -.03em; line-height: 1; margin: 2px 0 26px; opacity: .95; font-variant-numeric: tabular-nums; }
 .note { position: relative; width: 100%; display: grid; grid-template-columns: 30px minmax(0, 1fr) 34px; gap: 10px; align-items: center; padding: 11px 12px; border-radius: 22px; background: rgba(245,245,247,.9); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); color: #111114; text-align: left; box-shadow: 0 8px 22px -10px rgba(0,0,0,.4); font-size: 13px; line-height: 1.3; }
@@ -365,15 +355,16 @@ section { padding-block: 72px; }
 .buy .swap { display: grid; }
 .buy .swap > * { grid-area: 1 / 1; }
 .buy .after { opacity: 0; }
-.buy .gone { overflow: hidden; max-height: 120px; }
+.buy .gone { overflow: hidden; max-height: 150px; margin: 0 calc(-14px * var(--u)); padding: 0 calc(14px * var(--u)); }
 .buy.play .before { animation: out 4.2s ease both; }
 .buy.play .after { animation: in 4.2s ease both; }
-.buy.play .cb.fill { animation: tap 4.2s ease both; }
+.buy.play .pbtn { animation: tap 4.2s ease both; }
 .buy.play .gone { animation: fold 4.2s ease both; }
 .buy.play .n { animation: plain 4.2s step-end both; }
+.buy.play .hot::after { animation: out 4.2s ease both; }
 @keyframes plain { 0%, 46% { font-weight: 600; } 47%, 100% { font-weight: 400; } }
 @keyframes tap { 0%, 22% { transform: scale(1); filter: none; } 28% { transform: scale(.93); filter: brightness(.85); } 34%, 100% { transform: scale(1); filter: none; } }
-@keyframes fold { 0%, 36% { max-height: 120px; opacity: 1; } 54%, 100% { max-height: 0; opacity: 0; } }
+@keyframes fold { 0%, 36% { max-height: 150px; opacity: 1; } 54%, 100% { max-height: 0; opacity: 0; } }
 @keyframes out { 0%, 36% { opacity: 1; } 46%, 100% { opacity: 0; } }
 @keyframes in { 0%, 44% { opacity: 0; transform: translateY(3px); } 56%, 100% { opacity: 1; transform: none; } }
 .replay { margin-top: 10px; font: 500 .8125rem/1 var(--f); color: var(--action); background: none; border: 0; padding: 6px 0; cursor: pointer; }
@@ -385,22 +376,9 @@ section { padding-block: 72px; }
 .split .txt p { color: var(--muted); font-size: 1.0625rem; }
 .split .txt h2 + p { font-size: 1.1875rem; }
 
-.app { background: var(--screen); border-radius: 26px; box-shadow: var(--shadow); padding: calc(14px * var(--u)) calc(20px * var(--u)) calc(4px * var(--u)); border: 1px solid var(--hairline); }
-.app .bar { display: flex; justify-content: space-between; align-items: center; }
-.app .pl { height: calc(44px * var(--u)); border-radius: 999px; background: var(--screen); box-shadow: var(--soft-shadow); display: flex; align-items: center; color: var(--action); }
-.app .pl.mk { width: calc(64px * var(--u)); padding-left: calc(12px * var(--u)); }
-.app .pl.mk svg { width: calc(30px * var(--u)); height: calc(22px * var(--u)); }
-.app .pl.tl3 { gap: calc(20px * var(--u)); padding: 0 calc(16px * var(--u)); }
-.app .pl.tl3 svg { width: calc(20px * var(--u)); height: calc(20px * var(--u)); stroke-width: 2; }
-.app h5 { margin: calc(20px * var(--u)) 0 calc(12px * var(--u)); font-size: calc(34px * var(--u)); font-weight: 700; letter-spacing: -.02em; line-height: 1.1; }
-.app h5 span { color: var(--muted); font-weight: 400; font-size: calc(24px * var(--u)); }
-.lc { display: flex; flex-wrap: wrap; gap: calc(8px * var(--u)); }
-.lc + .lc { margin-top: calc(8px * var(--u)); }
-.lc span { height: calc(34px * var(--u)); padding: 0 calc(14px * var(--u)); border-radius: 999px; border: 1px solid var(--chip-border); display: inline-flex; align-items: center; gap: calc(6px * var(--u)); font-size: calc(17px * var(--u)); white-space: nowrap; }
-.lc span em { font-style: normal; color: var(--muted); }
-.lc span.on { background: var(--ink); color: var(--screen); border-color: transparent; }
-.lc span.on em { color: inherit; opacity: .7; }
-.lc .av { width: calc(22px * var(--u)); height: calc(22px * var(--u)); font-size: calc(12px * var(--u)); }
+.phone.shot { width: min(100%, 310px); margin: 0 auto; }
+.phone.shot .screen { height: auto; aspect-ratio: 1206 / 2622; background: var(--screen); }
+.phone.shot img { width: 100%; height: 100%; object-fit: cover; }
 
 .trust { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: start; }
 .trust ul { list-style: none; margin: 0; padding: 0; border-radius: 16px; background: var(--card); overflow: hidden; }
@@ -431,8 +409,9 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: 
 
 @media (prefers-reduced-motion: reduce) {
   .faq summary::after { transition: none; }
-  .buy.play .before, .buy.play .after, .buy.play .cb.fill, .buy.play .gone { animation: none; }
-  .buy .before, .buy .gone { display: none; }
+  .buy.play .before, .buy.play .after, .buy.play .pbtn, .buy.play .gone { animation: none; }
+  .buy.play .hot::after { animation: none; }
+  .buy .before, .buy .gone, .buy .hot::after { display: none; }
   .buy .after { opacity: 1; }
   .buy .n { font-weight: 400 !important; }
   .replay { display: none; }
@@ -443,6 +422,8 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: 
   .hero-visual { justify-items: stretch; }
   .phone { width: auto; max-width: 30rem; padding: 0; border-radius: 26px; background: none; }
   .screen { height: auto; border-radius: 26px; }
+  .phone.shot { width: min(100%, 290px); padding: 9px; border-radius: 46px; background: var(--frame); }
+  .phone.shot .screen { border-radius: 37px; }
   .hlock { position: static; padding: 12px 12px 14px; }
   .hlock .ora { display: flex; align-items: baseline; justify-content: center; gap: 5px; margin-bottom: 10px; }
   .hlock .day, .hlock .clock { font-size: 14px; line-height: 1.3; }
@@ -464,7 +445,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: 
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#"><svg viewBox="0 0 40 30" aria-hidden="true"><defs><linearGradient id="bm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF6488"/><stop offset="1" stop-color="#FFB15C"/></linearGradient><linearGradient id="bmv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF6488"/><stop offset="1" stop-color="#FFB15C"/></linearGradient></defs><circle cx="14" cy="15" r="13" fill="url(#bm)"/><path d="M9 10 19 20" stroke="#FFF" stroke-width="2.2" stroke-linecap="round"/><rect x="33" y="6" width="3.4" height="18" rx="1.7" fill="url(#bmv)"/></svg>Armadietto</a>
+    <a class="brand" href="#"><svg viewBox="0 0 40 30" aria-hidden="true"><defs><linearGradient id="bm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5AC8FA"/><stop offset="1" stop-color="#007AFF"/></linearGradient><linearGradient id="bmv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5AC8FA"/><stop offset="1" stop-color="#007AFF"/></linearGradient></defs><circle cx="14" cy="15" r="13" fill="url(#bm)"/><path d="M9 10 19 20" stroke="#FFF" stroke-width="2.2" stroke-linecap="round"/><rect x="33" y="6" width="3.4" height="18" rx="1.7" fill="url(#bmv)"/></svg>Armadietto</a>
     <a class="jump" href="#iscriviti">Lista d'attesa</a>
   </div>
 </header>
@@ -502,7 +483,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: 
             <div class="screen" aria-hidden="true">
               <div class="hlock">
                 <div class="ora"><span class="day">giovedì 28 gennaio</span><span class="clock">9:00</span></div>
-                <div class="note"><img src="icon-180.png?v=2" alt="" width="30" height="30"><div><b>Ramipril 5 mg finisce il 7 febbraio</b><b>Scorte · ne restano 10</b>Serve la ricetta: chiedila al medico.</div><span class="th"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3.5 19.5 7.5v9L12 20.5 4.5 16.5v-9Z"/><path d="M4.5 7.5 12 11.5l7.5-4M12 11.5v9M8.2 5.5l7.5 4"/></svg></span><span class="tm">ora</span></div>
+                <div class="note"><img src="icon-180.png?v=4" alt="" width="30" height="30"><div><b>Ramipril 5 mg finisce il 7 febbraio</b><b>Scorte · ne restano 10</b>Serve la ricetta: chiedila al medico.</div><span class="th"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3.5 19.5 7.5v9L12 20.5 4.5 16.5v-9Z"/><path d="M4.5 7.5 12 11.5l7.5-4M12 11.5v9M8.2 5.5l7.5 4"/></svg></span><span class="tm">ora</span></div>
               </div>
             </div>
           </div>
@@ -611,7 +592,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: 
               <span class="day" aria-hidden="true">giovedì 28 gennaio</span>
               <span class="clock" aria-hidden="true">9:00</span>
               <div class="note" aria-hidden="true">
-                <img src="icon-180.png?v=2" alt="" width="30" height="30">
+                <img src="icon-180.png?v=4" alt="" width="30" height="30">
                 <div><b>Ramipril 5 mg finisce il 7 febbraio</b><b>Scorte · ne restano 10</b>Serve la ricetta: chiedila al medico.</div>
                 <span class="th"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3.5 19.5 7.5v9L12 20.5 4.5 16.5v-9Z"/><path d="M4.5 7.5 12 11.5l7.5-4M12 11.5v9M8.2 5.5l7.5 4"/></svg></span>
                 <span class="tm">ora</span>
@@ -623,7 +604,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: 
           <div class="txt">
             <span class="when"><i>4</i>Lo stesso giorno</span>
             <h3>Chiedi la ricetta in dieci secondi.</h3>
-            <p>Armadietto sa quali medicine hanno bisogno della ricetta: per quelle, nell'avviso e nell'elenco trovi «Chiedi ricetta». Lo tocchi e il messaggio per il medico è già scritto: il medicinale, per quanti giorni ne hai ancora, la tua firma. Lo mandi con WhatsApp, Messaggi o Mail, oppure lo copi.</p>
+            <p>Armadietto sa quali medicine hanno bisogno della ricetta: per quelle, nell'avviso e in fondo all'elenco dei medicinali trovi «Chiedi ricetta». Lo tocchi e il messaggio per il medico è già scritto: il medicinale, per quanti giorni ne hai ancora, la tua firma. Lo mandi con WhatsApp, Messaggi o Mail, oppure lo copi.</p>
             <p>Se altre medicine con ricetta finiscono entro un mese, le chiedi nello stesso messaggio.</p>
           </div>
           <div class="vis">
@@ -662,14 +643,13 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: 
           <div class="txt">
             <span class="when"><i>5</i>Venerdì 29 gennaio, in farmacia</span>
             <h3>Un tocco, e il conto riparte.</h3>
-            <p>«L'ho comprata», anche dalla notifica. La scorta si aggiorna da sola, e il prossimo avviso pure.</p>
+            <p>Chiesta la ricetta, in fondo all'elenco trovi «L'ho comprata». In farmacia lo tocchi, lì o dalla notifica. La scorta si aggiorna da sola, e il prossimo avviso pure.</p>
           </div>
           <div class="vis">
-            <div class="card list-card buy" role="img" aria-label="La riga del Ramipril 5 mg: circa 9 compresse, basta per 9 giorni, ricetta chiesta ieri. Tocchi «L'ho comprata» e diventa 37 compresse, basta per 37 giorni.">
+            <div class="card list-card buy" role="img" aria-label="La riga del Ramipril 5 mg, evidenziata in azzurro: circa 9 compresse, basta per 9 giorni. In fondo all'elenco un solo bottone, «L'ho comprata · Ramipril», e sotto l'uscita «Ricordamelo domani». Lo tocchi e la riga diventa 37 compresse, basta per 37 giorni.">
               <div aria-hidden="true">
-                <div class="bp">Basta per</div>
-                <div class="lrow fix">
-                  <span class="ri"></span>
+                <div class="bp">Scorte bastano per</div>
+                <div class="lrow fix hot">
                   <div class="rb">
                     <div class="rh">
                       <span class="t"><span class="n">Ramipril</span> <span class="ds">5 mg</span></span>
@@ -677,11 +657,10 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: 
                     </div>
                     <div class="l swap"><span class="before warn">≈ 9 compresse</span><span class="after">37 compresse</span></div>
                     <div class="come">1 compressa<span class="sp"></span><svg class="ico" viewBox="0 0 14 14"><circle cx="7" cy="7" r="5.5"/><path d="M7 4v3l2 1.2"/></svg>8:00</div>
-                    <div class="gone">
-                      <div class="btns"><span class="cb fill"><svg class="ico" viewBox="0 0 24 24"><path d="M5.5 8.5h13l-1 11.5h-11L5.5 8.5Z"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5"/></svg>L'ho comprata</span><span class="cb gray">L'ho prenotata</span></div>
-                      <div class="step">Ricetta chiesta ieri</div>
-                    </div>
                   </div>
+                </div>
+                <div class="gone">
+                  <div class="ubar"><span class="pbtn tint">L'ho comprata · Ramipril</span><div class="why"><b>Ricordamelo domani</b></div></div>
                 </div>
               </div>
             </div>
@@ -702,56 +681,13 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: 
         <p>Se due persone prendono qualcosa alla stessa ora, ti arriva una notifica sola.</p>
       </div>
       <div class="vis">
-        <div class="app" role="img" aria-label="Le medicine di tutta la famiglia: la lista «Medicinali» con tre persone: Giulia, Luca e Mamma. Il Ramipril di Mamma basta per 6 giorni, col bottone «Chiedi ricetta». La Cetirizina di Luca basta per 12 giorni, la Metformina di Mamma per 26, la Levotiroxina di Giulia per 40. In fondo il Paracetamolo, al bisogno.">
-          <div aria-hidden="true">
-            <div class="bar">
-              <span class="pl mk"><svg viewBox="0 0 40 30"><defs><linearGradient id="bm2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF6488"/><stop offset="1" stop-color="#FFB15C"/></linearGradient><linearGradient id="bm2v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF6488"/><stop offset="1" stop-color="#FFB15C"/></linearGradient></defs><circle cx="14" cy="15" r="13" fill="url(#bm2)"/><path d="M9 10 19 20" stroke="#FFF" stroke-width="2.2" stroke-linecap="round"/><rect x="33" y="6" width="3.4" height="18" rx="1.7" fill="url(#bm2v)"/></svg></span>
-              <span class="pl tl3"><svg class="ico" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg><svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><svg class="ico" viewBox="0 0 24 24"><path d="M6.5 16.5V11a5.5 5.5 0 0 1 11 0v5.5l1.5 1.5H5l1.5-1.5ZM10 20.5a2 2 0 0 0 4 0"/></svg></span>
-            </div>
-            <h5>Medicinali <span>5</span></h5>
-            <div class="lc"><span class="on">Tutti <em>5</em></span><span>In terapia <em>4</em></span><span>Al bisogno <em>1</em></span></div>
-            <div class="lc"><span><i class="av p0">G</i>Giulia <em>2</em></span><span><i class="av p1">L</i>Luca <em>1</em></span><span><i class="av p2">M</i>Mamma <em>2</em></span></div>
-            <div class="bp">Basta per</div>
-            <div class="lrow fix">
-              <span class="ri"></span>
-              <div class="rb">
-                <div class="rh"><span class="t"><span class="n">Ramipril</span> <span class="ds">5 mg</span></span><span class="d warn">6 giorni</span></div>
-                <div class="l warn">≈ 6 compresse</div>
-                <div class="come"><i class="av p2">M</i>1 compressa<span class="sp"></span><svg class="ico" viewBox="0 0 14 14"><circle cx="7" cy="7" r="5.5"/><path d="M7 4v3l2 1.2"/></svg>8:00</div>
-                <div class="btns"><span class="cb fill"><svg class="ico" viewBox="0 0 24 24"><path d="M12 4.5c4.7 0 8.5 3 8.5 6.8s-3.8 6.8-8.5 6.8c-1 0-2-.1-2.9-.4L5 19.5l1-3.4c-1.6-1.2-2.5-2.9-2.5-4.8 0-3.8 3.8-6.8 8.5-6.8Z"/></svg>Chiedi ricetta</span></div>
-              </div>
-            </div>
-            <div class="lrow">
-              <span class="ri"></span>
-              <div class="rb">
-                <div class="rh"><span class="t"><span class="n">Cetirizina</span> <span class="ds">10 mg</span></span><span class="d">12 giorni</span></div>
-                <div class="l">≈ 12 compresse</div>
-                <div class="come"><i class="av p1">L</i>1 compressa<span class="sp"></span><svg class="ico" viewBox="0 0 14 14"><circle cx="7" cy="7" r="5.5"/><path d="M7 4v3l2 1.2"/></svg>21:00</div>
-              </div>
-            </div>
-            <div class="lrow">
-              <span class="ri"></span>
-              <div class="rb">
-                <div class="rh"><span class="t"><span class="n">Metformina</span> <span class="ds">500 mg</span></span><span class="d">26 giorni</span></div>
-                <div class="l">≈ 52 compresse</div>
-                <div class="come"><i class="av p2">M</i>1 compressa<span class="sp"></span><svg class="ico" viewBox="0 0 14 14"><circle cx="7" cy="7" r="5.5"/><path d="M7 4v3l2 1.2"/></svg>8:00 · 20:00</div>
-              </div>
-            </div>
-            <div class="lrow">
-              <span class="ri"></span>
-              <div class="rb">
-                <div class="rh"><span class="t"><span class="n">Levotiroxina</span> <span class="ds">50 mcg</span></span><span class="d">40 giorni</span></div>
-                <div class="l">≈ 40 compresse</div>
-                <div class="come"><i class="av p0">G</i>1 compressa<span class="sp"></span><svg class="ico" viewBox="0 0 14 14"><circle cx="7" cy="7" r="5.5"/><path d="M7 4v3l2 1.2"/></svg>7:00</div>
-              </div>
-            </div>
-            <div class="lrow">
-              <span class="ri"></span>
-              <div class="rb">
-                <div class="rh"><span class="t"><span class="n">Paracetamolo</span> <span class="ds">500 mg</span></span></div>
-                <div class="l">20 compresse</div>
-              </div>
-            </div>
+        <div class="phone shot">
+          <div class="screen">
+            <picture>
+              <source media="(prefers-color-scheme: dark)" type="image/webp" srcset="elenco-scuro-600.webp 600w, elenco-scuro-900.webp 900w" sizes="290px">
+              <source type="image/webp" srcset="elenco-chiaro-600.webp 600w, elenco-chiaro-900.webp 900w" sizes="290px">
+              <img src="elenco-chiaro-600.jpg" width="600" height="1304" loading="lazy" decoding="async" alt="L'elenco «Medicinali» dell'app alle 9:41, con cinque medicine e per quanti giorni bastano le scorte. Accanto a ogni dose l'iniziale colorata di chi la prende: M per Mamma, L per Luca, G per Giulia. Il Ramipril 5 mg di Mamma, evidenziato in azzurro, basta per 10 giorni: 10 compresse. Poi la Cetirizina 10 mg di Luca, 15 giorni; la Metformina 500 mg di Mamma, 26 giorni; la Levotiroxina 50 mcg di Giulia, 40 giorni; il Paracetamolo 500 mg al bisogno, 20 assunzioni. In fondo un solo bottone, «Chiedi ricetta · Ramipril», e sotto l'uscita «Ricordamelo domani».">
+            </picture>
           </div>
         </div>
       </div>
@@ -767,24 +703,23 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: 
         <p>Se di una scatola non hai segnato la scadenza, te lo fa notare e la legge dalla scatola.</p>
       </div>
       <div class="vis">
-        <div class="card list-card" role="img" aria-label="Due medicinali al bisogno da sistemare: l'Ibuprofene 200 mg scade a fine febbraio, 12 compresse, col bottone «L'ho comprata»; il Paracetamolo 500 mg è senza scadenza, 20 compresse, col bottone «Leggi la scadenza».">
+        <div class="card list-card" role="img" aria-label="Due medicinali al bisogno da sistemare: l'Ibuprofene 200 mg, evidenziato in azzurro, scade a fine febbraio, 12 compresse; il Paracetamolo 500 mg è senza scadenza, 20 compresse. In fondo all'elenco un solo bottone, «L'ho comprata · Ibuprofene», e sotto l'uscita «Non serve».">
           <div aria-hidden="true">
-            <div class="lrow fix">
-              <span class="ri"></span>
+            <div class="lrow fix hot">
               <div class="rb">
                 <div class="rh"><span class="t"><span class="n">Ibuprofene</span> <span class="ds">200 mg</span></span></div>
                 <div class="l"><span class="st">Scade a fine febbraio</span> · 12 compresse</div>
-                <div class="btns"><span class="cb fill"><svg class="ico" viewBox="0 0 24 24"><path d="M5.5 8.5h13l-1 11.5h-11L5.5 8.5Z"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5"/></svg>L'ho comprata</span></div>
+                <div class="come">Al bisogno</div>
               </div>
             </div>
             <div class="lrow fix">
-              <span class="ri"></span>
               <div class="rb">
                 <div class="rh"><span class="t"><span class="n">Paracetamolo</span> <span class="ds">500 mg</span></span></div>
                 <div class="l"><span class="st">Senza scadenza</span> · 20 compresse</div>
-                <div class="btns"><span class="cb fill"><svg class="ico" viewBox="0 0 24 24"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16M8 9.5h8M8 12h8M8 14.5h5"/></svg>Leggi la scadenza</span></div>
+                <div class="come">Al bisogno</div>
               </div>
             </div>
+            <div class="ubar"><span class="pbtn tint">L'ho comprata · Ibuprofene</span><div class="why"><b>Non serve</b></div></div>
           </div>
         </div>
       </div>
@@ -834,7 +769,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: 
         </details>
         <details>
           <summary>Mi accorgo sempre all'ultimo che serve la ricetta.</summary>
-          <p>Armadietto sa quali medicine hanno bisogno della ricetta e ti avvisa giorni prima che finiscano, di solito 7 giorni lavorativi. Tocchi «Chiedi ricetta» e il messaggio per il medico è già scritto.</p>
+          <p>Armadietto sa quali medicine hanno bisogno della ricetta e ti avvisa giorni prima che finiscano, di solito 7 giorni lavorativi. In fondo all'elenco trovi «Chiedi ricetta»: lo tocchi e il messaggio per il medico è già scritto.</p>
         </details>
         <details>
           <summary>Mi occupo anche delle medicine dei miei genitori, o dei bambini.</summary>
@@ -879,7 +814,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: 
   <section class="final" aria-labelledby="ultima">
     <div class="wrap">
       <div class="note" aria-hidden="true">
-        <img src="icon-180.png?v=2" alt="" width="30" height="30">
+        <img src="icon-180.png?v=4" alt="" width="30" height="30">
         <div><b>Ramipril 5 mg finisce il 7 febbraio</b><b>Scorte · ne restano 10</b>Serve la ricetta: chiedila al medico.</div>
         <span class="th"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3.5 19.5 7.5v9L12 20.5 4.5 16.5v-9Z"/><path d="M4.5 7.5 12 11.5l7.5-4M12 11.5v9M8.2 5.5l7.5 4"/></svg></span>
         <span class="tm">ora</span>
