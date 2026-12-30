@@ -6,8 +6,8 @@ Pagina statica, senza build: `index.html`, `privacy.html`, `privacy-app.html`, l
 d'attesa non passano da Supabase.
 
 Le icone le scrive `scripts/icon.sh` del repo armadietto-ios, insieme all'`AppIcon.png` dell'app:
-il marchio con la sfumatura blu `#5AC8FA → #007AFF` su fondo bianco. Qui vanno copiate
-`icon-180.png` e `icon-512.png`. Quando cambiano, nei link sale il `?v=` (ora `?v=4`, in
+il marchio con la sfumatura blu `#5AC8FA → #007AFF` su fondo bianco, con la pastiglia al centro. Qui vanno copiate
+`icon-180.png` e `icon-512.png`. Quando cambiano, nei link sale il `?v=` (ora `?v=5`, in
 `index.html` e nelle due pagine della privacy).
 
 ## La pagina
@@ -35,16 +35,17 @@ L'accento è il blu di sistema di iOS, come in `Shared/Theme.swift` (`ListaToken
   testo bianco. Il bianco sopra fa 4,0:1 in chiaro e 3,7:1 in scuro, sotto il 4,5:1 del testo
   normale: è una scelta, per tenere i bottoni pieni uguali a quelli dell'app e di iOS. Per
   alzarlo servirebbero `#0066D6` (5,4:1) e `#0A6FE0` (4,8:1), che staccano la pagina dall'app.
-- `--action`: il blu del testo e dei tratti. In chiaro è `#0066D6`, più scuro del blu di
-  sistema perché `#007AFF` sul bianco ha un contrasto di 4,0:1 e non basta per il testo
-  (`#0066D6` fa 5,4:1 sul bianco e 4,6:1 su `--action-fill`). In scuro è `#4DA3FF`.
+- `--action`: il blu dei disegni, dei mock-up e delle icone, lo stesso dell'app: `#007AFF` in chiaro, `#0A84FF` in scuro
+  (30 dicembre 2026; prima in chiaro era `#0066D6` ovunque).
+- `--link`: il blu dei testi piccoli della pagina (link, date delle scene, «Rivedi»). In chiaro resta `#0066D6`, perché
+  `#007AFF` sul bianco ha un contrasto di 4,0:1 e non basta per il testo piccolo (`#0066D6` fa 5,4:1); in scuro è `#0A84FF`.
 - `--action-fill`: `#E1EEFF` in chiaro, `#0B2A4A` in scuro, pieni come `actionFill` nell'app. È
   il fondo del bottone tenue e delle pastiglie scelte.
-- `--row-mark`: il fondo della riga evidenziata (`.lrow.hot`), `#EDF4FF` in chiaro e `#0A2038`
-  in scuro, come `ListaToken.rowMark`: in scuro è più scuro di `--action-fill`, così il bottone tenue
-  si stacca dalla riga. In chiaro è più chiaro di `--action-fill` perché sopra ci stanno
-  testi piccoli: il grigio `--muted` e l'ambra `--warn` fanno 4,6:1 (su `#E1EEFF` 4,3:1).
-- Il titolo in alto usa `--title-a`, `--title-b` (`#0A84FF → #0058C4` in chiaro): l'azzurro
+- `--action-edge`: il filo di contorno del bottone tenue, l'accento al 18 % in chiaro e al 35 % in scuro, come
+  `ListaToken.actionEdge`.
+- `--exit-fill`: `#D1E7FF` in chiaro, `#032140` in scuro. È il fondo del secondo bottone («Non serve»), ricavato dallo
+  scatto del bottone di sistema (`.bordered`) nella tinta dell'app.
+- Il titolo in alto usa `--title-a`, `--title-b` (`#007AFF → #0058C4` in chiaro): l'azzurro
   chiaro dell'icona sul bianco non si legge.
 - La schermata di blocco (`.hlock`, `.lock`), il mirino (`.scanline`, `cam-lock`) e il logo in
   testata hanno il blu scritto a mano: se cambia l'accento vanno cambiati lì.
@@ -57,26 +58,19 @@ Nell'app il gesto non sta più dentro la riga: in fondo all'elenco dei medicinal
 bottone, che propone la cosa più urgente e parla solo di scatole, ricette e ritiri («Chiedi
 ricetta · Ramipril», «L'ho comprata · …», «L'ho ritirata · …», «Leggi la scadenza · …»). Se più
 medicinali aspettano lo stesso gesto il bottone è uno per tutti («Ho comprato 3 medicinali») e al
-tocco apre l'elenco con le spunte; la pagina non lo mostra. Sotto, in una piccola capsula centrata,
-c'è solo l'uscita («Ricordamelo domani», «Ne ho ancora», «Non serve»), quando c'è; il motivo non
-si scrive sotto il bottone (28 dicembre 2026: «il messaggio sotto al bottone CTA non serve»), si
-legge nella riga evidenziata. Le regole sono in
-`cta-home/regole.js` del repo armadietto-design. È pieno solo quando una terapia resta scoperta
-entro due giorni o una scatola in terapia è scaduta; altrimenti è tenue.
+tocco apre l'elenco con le spunte; la pagina non lo mostra. Sotto, quando c'è un'uscita («Ne ho ancora», «Non serve», «Non la
+trovo»), un secondo bottone largo uguale; «Ricordamelo domani» non si mostra più. Il motivo non si scrive, si legge nella riga. Le
+regole sono in `cta-home/regole.js` del repo armadietto-design. Il bottone è pieno solo quando una terapia resta scoperta entro
+due giorni o una scatola in terapia è scaduta; altrimenti è tenue.
 
-Bottone e capsula flottano sopra l'elenco: dietro non c'è una fascia a fondo pieno né una
-sfumatura, e le righe scorrono sotto. Il bottone tenue ha il fondo pieno `--action-fill`; la
-capsula ha il fondo `--card`, un filo di contorno e un'ombra leggera, con la sola uscita in blu
-semigrassetto. Senza bottone nessuna riga è evidenziata.
+I medicinali di cui parla il bottone hanno un pallino blu a sinistra, in una colonna sua che c'è su tutte le righe; non c'è più il
+riquadro azzurro dietro la riga. Bottone e uscita flottano sopra l'elenco, senza fascia dietro.
 
-Le scene disegnate in HTML lo copiano (`.ubar` senza fondo, `.pbtn.tint` con l'ombra, `.ubar .why`
-per la capsula con la sola uscita, e `.lrow.hot` per la riga del medicinale di cui parla il bottone, col fondo
-`--row-mark` arrotondato come nell'app): la scena 5 di «Come funziona» e «Le medicine di scorta».
-Nelle scene l'elenco è corto e non arriva dietro il bottone: il flottante si riconosce
-dall'ombra e dalla capsula. Un cambio di colore o di testo nell'app va riportato lì a mano.
-Come nell'app le righe non hanno icona a sinistra, l'intestazione è «Scorte bastano per» e sopra
-il bottone non c'è linea. Le righe sono semplificate: niente iniziale della persona, e negli al
-bisogno la riga «Al bisogno» senza la mano e senza le «assunzioni» a destra.
+Le scene disegnate in HTML lo copiano (`.ubar`, `.pbtn.tint` con filo e ombra, `.pbtn.exit` per l'uscita, `.lrow.hot` per la riga
+col pallino): la scena 5 di «Come funziona» e «Le medicine di scorta». Nella scena 5 il pallino e la sua colonna spariscono dopo il
+tocco, come nell'app quando non resta niente di urgente. Un cambio di colore o di testo nell'app va riportato lì a mano.
+Come nell'app l'intestazione è «Scorte bastano per» e sopra il bottone non c'è linea. Le righe sono semplificate: niente iniziale
+della persona, e negli al bisogno la riga «Al bisogno» senza la mano e senza le «assunzioni» a destra.
 
 ### Le foto dell'elenco
 
@@ -86,8 +80,8 @@ bisogno la riga «Al bisogno» senza la mano e senza le «assunzioni» a destra.
 `scripts/landing-shots.sh <questa cartella>` del repo armadietto-ios, sul simulatore iPhone 17 Pro
 con iOS 26 (`SIM_UDID` per sceglierne un altro), con l'app in DEBUG, lo store in memoria,
 l'orologio fermo a giovedì 28 gennaio 2027 alle 9:41 e il seme della landing (`-seed landing`:
-cinque medicine di Giulia, Luca e Mamma, col bottone tenue «Chiedi ricetta · Ramipril» e sotto,
-nella capsula, la sola uscita «Ricordamelo domani»). Le cinque righe finiscono poco
+cinque medicine di Giulia, Luca e Mamma, col bottone tenue «Chiedi ricetta · Ramipril»; accanto al
+titolo il numero 5, e nessun filtro). Le cinque righe finiscono poco
 sopra il bottone: nessuna resta tagliata dietro. I dati stanno in `tools/golden-gen/seed_landing.mjs`. I passi, se
 servisse rifarli a mano, con l'UDID del simulatore al posto di `<UDID>`:
 
@@ -120,7 +114,7 @@ tornano tra una scena e l'altra:
   «Scorte · ne restano 10», e il messaggio al medico «Ne restano per 10 giorni».
 - Venerdì 29 gennaio la riga dice «≈ 9 compresse» e «9 giorni» in ambra. La ricetta è stata
   chiesta il giorno prima, quindi il bottone in fondo dice «L'ho comprata · Ramipril», tenue
-  perché mancano più di due giorni, con sotto la sola uscita «Ricordamelo domani».
+  perché mancano più di due giorni.
   Dopo il tocco (28 in più) «37 compresse» e «37 giorni», senza «≈» perché la scorta è appena
   contata.
 - Chiesta la ricetta, il passo dopo è sempre «L'ho comprata»: non c'è da segnare che la ricetta
